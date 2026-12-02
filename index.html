@@ -841,6 +841,36 @@ b,strong{font-weight:700}
 @media (max-width:1180px){.iflow{grid-template-columns:repeat(3,minmax(0,1fr))}.icall{grid-template-columns:1fr 1fr}.ibonus{grid-template-columns:1fr 1fr}.ib-ex{grid-column:1/-1}}
 @media (max-width:820px){.iflow,.icall,.ipontes,.iboard,.ib-say{grid-template-columns:1fr}.iflow li::after{display:none}.ibonus{grid-template-columns:1fr}}
 
+/* SDR · Meta de vendas (faturamento) */
+.fat-wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:14px;margin-bottom:14px}
+.fat-in,.fat-out{background:var(--surface);border-radius:var(--radius-m);padding:22px;min-width:0}
+.fat-in{display:flex;flex-direction:column;gap:14px}
+.fat-in .fn-f input{font-size:1.05rem}
+.fat-note{margin:0;font-size:.82rem;color:var(--mute)}
+.fat-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.fat-k{background:var(--surface2);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.fat-k span{font-size:.8rem;color:var(--ink2);font-weight:500}
+.fat-k b{font-size:1.6rem;font-weight:300;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.fat-k small{font-size:.76rem;color:var(--mute)}
+.fat-k.hl{background:#765DD1;color:#fff}
+.fat-k.hl span,.fat-k.hl small{color:#EFEBFB}
+.fat-bar{height:12px;border-radius:999px;background:var(--surface2);overflow:hidden;margin:2px 0 6px}
+.fat-bar i{display:block;height:100%;background:#765DD1;border-radius:999px}
+.fat-bar-l{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;color:var(--ink2);margin-bottom:16px;flex-wrap:wrap}
+.fat-dia{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.fat-dia h4{margin:0 0 10px;font-size:.98rem;font-weight:500}
+.fat-dia .fat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fat-dia .fat-grid div{background:var(--surface2);border-radius:12px;padding:10px 12px}
+.fat-dia .fat-grid span{display:block;font-size:.76rem;color:var(--mute)}
+.fat-dia .fat-grid b{font-size:1.25rem;font-weight:500;font-variant-numeric:tabular-nums}
+.fat-sdr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:.9rem;color:var(--ink2)}
+.fat-sdr b{color:var(--ink);font-weight:500}
+.fn-vgv{margin-top:14px;padding:16px 18px;border-radius:14px;background:#765DD1;color:#fff;display:flex;flex-direction:column;gap:2px}
+.fn-vgv span{font-size:.86rem;font-weight:500;color:#EFEBFB}
+.fn-vgv b{font-size:2rem;font-weight:300;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.fn-vgv small{font-size:.8rem;color:#EFEBFB}
+@media (max-width:1180px){.fat-wrap{grid-template-columns:1fr}}
+@media (max-width:640px){.fat-kpis,.fat-dia .fat-grid{grid-template-columns:1fr 1fr}.fat-in,.fat-out{padding:16px}.fat-k b{font-size:1.12rem;white-space:nowrap;overflow-wrap:normal}}
 </style>
 </head>
 <body>
@@ -929,7 +959,7 @@ b,strong{font-weight:700}
   run(first);
 })();
 /* ======================= DADOS ======================= */
-const ATUALIZADO = '25 nov 2026';
+const ATUALIZADO = '2 dez 2026';
 
 const ICONS = {
   pace:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 17.5a9 9 0 1 1 15 0"/><path d="m12 13 4-4.5"/><circle cx="12" cy="13" r="1.6"/></svg>',
@@ -1259,7 +1289,7 @@ document.addEventListener('click', async e=>{
         FN=a; FN_STATE='ok'; fnRefresh();
       }, ()=>{ FN_STATE='erro'; fnRefresh(); });
       DB.collection('funil_metas').onSnapshot(snap=>{
-        const m={}; snap.docs.forEach(d=>{ if(d.exists){ const v=fnCleanMeta(d.data()); if(v) m[d.id]=v; } });
+        const m={}; snap.docs.forEach(d=>{ if(d.exists){ if(d.id==='fat'){ const f=fatClean(d.data()); if(f && !fatLocal) FAT=f; return; } const v=fnCleanMeta(d.data()); if(v) m[d.id]=v; } });
         FMETAS=m; fnRefresh();
       }, ()=>{});
       DB.collection('status').onSnapshot(snap=>{
@@ -1924,6 +1954,7 @@ function bindFollow(){
 /* ======================= GLOSSÁRIO E NOVIDADES ======================= */
 const NOTION_URL = 'https://app.notion.com/p/RENDAP-ATUAL-USAR-ESTE-3ec3e97bcc5c8011999ddf066c37d4f8?source=copy_link';
 const CHANGES = [
+  {d:'2026-12-02', t:'Meta de vendas no funil', r:'No Funil de conversão do SDR: meta de R$ 5 milhões por semana e R$ 25 milhões por mês, quanto foi vendido, quanto falta vender e o funil reverso calculado sozinho, no total e por dia útil.'},
   {d:'2026-11-17', t:'Pace do lançamento', r:'Nova aba com o ritmo diário de leads, agendamentos, reuniões e vendas para bater 50 vendas até 1º de dezembro, com o funil do que precisamos e onde o SDR mais ajuda.'},
   {d:'2026-11-17', t:'Funil de conversão dos SDRs', r:'Nova seção na área SDR: calculadora do funil (de leads a vendas e o caminho inverso) e metas por SDR. O painel com os resultados reais está em desenvolvimento.'},
   {d:'2026-11-15', t:'Celular e iPad', r:'No iPad e no celular o menu vira uma barra de abas embaixo, os blocos se reorganizam em colunas e as tabelas viram cartões. O PC continua igual.'},
@@ -2231,7 +2262,7 @@ const FN_BASES = {entrada:'Data de entrada do lead', reuniao:'Data da reunião'}
 
 let sdrTab = 'playbook', FN = [], FN_STATE = 'loading', FMETAS = {}, CAN_EDIT = false, fnDemo = false;
 let fnF = {sdr:'todos', equipe:'todas', per:'', base:'entrada', ord:'final', serie:'agend'};
-let fnCalc = {modo:'leads', leads:100, alvo:10, agend:31, comp:65, conv:20, ref:'global'};
+let fnCalc = {modo:'leads', leads:100, alvo:10, agend:31, comp:65, conv:20, ref:'global', ticket:465170};
 let fnEditing = null;
 setTimeout(() => { if(FN_STATE === 'loading'){ FN_STATE = 'timeout'; fnRefresh(); } }, 10000);
 
@@ -2252,7 +2283,7 @@ function fnMetas(sdr){
 function fnRefresh(){
   if(currentView() !== 'sdr' || sdrTab !== 'funil') return;
   const a = document.activeElement;
-  if(a && a.closest && a.closest('.fn-form,.fn-calc,.fn-metaform')) return;
+  if(a && a.closest && a.closest('.fn-form,.fn-calc,.fn-metaform,.fn-fat')) return;
   paint(true);
 }
 
@@ -2291,7 +2322,7 @@ function fnCalcOut(){
     leads = need == null ? 0 : need;
     head = need == null
       ? `<div class="fn-need"><span>Com alguma taxa em zero, nenhuma quantidade de leads chega a ${fnInt(c.alvo)} vendas.</span></div>`
-      : `<div class="fn-need"><span>Para ${fnN1(c.alvo)} vendas, o SDR precisa de</span><b>${fnN1(need)} leads</b><small>Na prática, ${fnInt(Math.ceil(need - 1e-9))} leads (arredondado para cima).</small></div>`;
+      : `<div class="fn-need"><span>Para ${fnN1(c.alvo)} vendas (${fatBRL(c.alvo * c.ticket)} vendidos), o SDR precisa de</span><b>${fnN1(need)} leads</b><small>Na prática, ${fnInt(Math.ceil(need - 1e-9))} leads (arredondado para cima).</small></div>`;
   }
   const p = fnProj(leads, m);
   return head + fnFunnel([
@@ -2300,7 +2331,12 @@ function fnCalcOut(){
       leak:`<span class="fn-chip">No-show projetado <b>${fnN1(p.noshow)}</b> · ${fnP1(p.taxaNoshow)} <span class="fn-n">de ${fnN1(p.agendadas)} agendadas</span></span>`},
     {k:'Realizadas', v:p.realizadas, txt:fnN1(p.realizadas), conv:`<b>${fnP1(c.comp)}</b><span class="fn-n">${fnN1(p.realizadas)} de ${fnN1(p.agendadas)} agendadas</span>`},
     {k:'Vendas', v:p.vendas, txt:fnN1(p.vendas), conv:`<b>${fnP1(c.conv)}</b><span class="fn-n">${fnN1(p.vendas)} de ${fnN1(p.realizadas)} realizadas</span>`}
-  ]) + `<div class="fn-sum"><div><span>Leads → realizadas</span><b>${fnP1(p.convLR)}</b> ${fnNum(p.realizadas, p.leads, fnN1)}</div><div><span>Conversão final</span><b>${fnP1(p.convFinal)}</b> ${fnNum(p.vendas, p.leads, fnN1)}</div><div><span>Vendas projetadas</span><b>${fnN1(p.vendas)}</b></div></div>`;
+  ]) + `<div class="fn-sum"><div><span>Leads → realizadas</span><b>${fnP1(p.convLR)}</b> ${fnNum(p.realizadas, p.leads, fnN1)}</div><div><span>Conversão final</span><b>${fnP1(p.convFinal)}</b> ${fnNum(p.vendas, p.leads, fnN1)}</div><div><span>Vendas projetadas</span><b>${fnN1(p.vendas)}</b></div></div>${fnVgv(p.vendas)}`;
+}
+/* Valor total vendido = vendas projetadas × ticket médio. */
+function fnVgv(vendas){
+  const t = fnCalc.ticket > 0 ? fnCalc.ticket : 0;
+  return `<div class="fn-vgv"><span>Valor total vendido</span><b>${fatBRL(vendas * t)}</b><small>${fnN1(vendas)} vendas × ticket médio de ${fatBRL(t)}</small></div>`;
 }
 function fnCalcHTML(){
   const c = fnCalc, sdrs = [...new Set(fnRows().map(r => r.sdr))].sort();
@@ -2314,10 +2350,121 @@ function fnCalcHTML(){
       ${sl('agend', 'Taxa de agendamento', 'Agendadas ÷ leads')}
       ${sl('comp', 'Taxa de comparecimento', 'Realizadas ÷ agendadas')}
       ${sl('conv', 'Conversão em vendas', 'Vendas ÷ realizadas')}
+      <label class="fn-f">Ticket médio (R$)<input class="fn-num" type="text" inputmode="numeric" id="fc-ticket" data-fcticket value="${Math.round(c.ticket).toLocaleString('pt-BR')}"><small>Valor médio de cada venda, usado no valor total vendido</small></label>
       <div class="fn-ref"><label for="fc-ref">Usar as metas de</label><select class="fn-sel" id="fc-ref"><option value="global">Padrão do time</option>${sdrs.map(s => `<option value="${fnE(s)}" ${c.ref === s ? 'selected' : ''}>${fnE(s)}</option>`).join('')}</select><button type="button" class="lnk" id="fc-reset">Voltar às metas</button></div>
     </div>
     <div class="fn-calc-out" id="fc-out" aria-live="polite">${fnCalcOut()}</div>
   </div>`;
+}
+
+
+/* ---------- Meta de vendas em R$: quanto vendido, quanto falta e o funil para chegar lá ---------- */
+const FAT_PADRAO = {mSem:5000000, mMes:25000000, ticket:465170, sdrs:3, metaSdrDia:5};
+let FAT = {sRef:'', sV:0, mRef:'', mV:0, mSem:FAT_PADRAO.mSem, mMes:FAT_PADRAO.mMes, ticket:FAT_PADRAO.ticket};
+let fatPer = 'semana', fatSdrs = FAT_PADRAO.sdrs, fatLocal = false;
+const fatYmd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const fatHoje = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+function fatSegunda(){ const d = fatHoje(), w = (d.getDay() + 6) % 7; d.setDate(d.getDate() - w); return d; }
+const fatRefSem = () => fatYmd(fatSegunda());
+const fatRefMes = () => fatYmd(fatHoje()).slice(0, 7);
+function fatClean(v){
+  if(!v) return null;
+  const n = k => { const x = Number(v[k]); return isFinite(x) && x >= 0 ? x : null; };
+  return {sRef: typeof v.sRef === 'string' ? v.sRef : '', sV: n('sV') ?? 0, mRef: typeof v.mRef === 'string' ? v.mRef : '', mV: n('mV') ?? 0,
+    mSem: n('mSem') || FAT_PADRAO.mSem, mMes: n('mMes') || FAT_PADRAO.mMes, ticket: n('ticket') || FAT_PADRAO.ticket};
+}
+/* Vendido do período atual: se o valor salvo é de outra semana ou de outro mês, o período começa do zero. */
+const fatVendido = per => per === 'semana' ? (FAT.sRef === fatRefSem() ? FAT.sV : 0) : (FAT.mRef === fatRefMes() ? FAT.mV : 0);
+const fatMeta = per => per === 'semana' ? FAT.mSem : FAT.mMes;
+function fatFim(per){
+  const d = fatHoje();
+  if(per === 'semana'){ const s = fatSegunda(); s.setDate(s.getDate() + 6); return s; }
+  return new Date(d.getFullYear(), d.getMonth() + 1, 0);
+}
+/* Dias úteis restantes no período, de segunda a sexta, contando hoje. */
+function fatDiasUteis(per){
+  const fim = fatFim(per); let n = 0;
+  for(const d = fatHoje(); d <= fim; d.setDate(d.getDate() + 1)){ const w = d.getDay(); if(w !== 0 && w !== 6) n++; }
+  return n;
+}
+const fatBRL = x => 'R$ ' + Math.round(x).toLocaleString('pt-BR');
+const fatParse = s => { const t = String(s).replace(/[^\d,]/g, '').replace(',', '.'); const n = parseFloat(t); return isFinite(n) && n >= 0 ? n : 0; };
+const fatDM = d => String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0');
+function fatPerLab(per){
+  if(per === 'semana'){ const s = fatSegunda(), f = fatFim('semana'); return 'Semana de ' + fatDM(s) + ' a ' + fatDM(f); }
+  const d = fatHoje(); return 'Mês de ' + ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][d.getMonth()] + '/' + d.getFullYear();
+}
+function fatOut(){
+  const per = fatPer, meta = fatMeta(per), vend = fatVendido(per), falta = Math.max(meta - vend, 0);
+  const pct = meta > 0 ? Math.min(vend / meta * 100, 100) : 0;
+  const m = fnMetas(), t = FAT.ticket > 0 ? FAT.ticket : null;
+  const head = `<div class="fat-kpis">
+    <div class="fat-k"><span>Meta ${per === 'semana' ? 'da semana' : 'do mês'}</span><b>${fatBRL(meta)}</b><small>${fatPerLab(per)}</small></div>
+    <div class="fat-k"><span>Quanto vendido</span><b>${fatBRL(vend)}</b><small>${fnP1(meta > 0 ? vend / meta * 100 : null)} da meta</small></div>
+    <div class="fat-k hl"><span>Quanto falta vender</span><b>${fatBRL(falta)}</b><small>${falta > 0 ? fnP1(100 - pct) + ' da meta' : 'Meta batida'}</small></div>
+    <div class="fat-k"><span>Vendas que faltam</span><b>${t && falta > 0 ? fnInt(Math.ceil(falta / t - 1e-9)) : '0'}</b><small>${t ? 'Ticket médio de ' + fatBRL(t) + (falta > 0 ? ' · ' + fnN1(falta / t) + ' na conta exata' : '') : 'Informe o ticket médio'}</small></div>
+  </div>
+  <div class="fat-bar" role="progressbar" aria-label="Meta atingida" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${fnR1(pct)}"><i style="width:${pct}%"></i></div>
+  <div class="fat-bar-l"><span>${fatBRL(vend)} vendidos</span><span>${fatBRL(meta)} de meta</span></div>`;
+  if(falta <= 0) return head + `<div class="empty fn-empty"><b>Meta ${per === 'semana' ? 'da semana' : 'do mês'} batida.</b><p>O vendido já cobre os ${fatBRL(meta)}.</p></div>`;
+  if(!t) return head + `<div class="empty">Informe o ticket médio para calcular o funil.</div>`;
+  const vendas = falta / t, leads = fnLeadsPara(vendas, m);
+  if(leads == null) return head + `<div class="empty">Com alguma meta de taxa em zero, nenhuma quantidade de leads chega lá. Confira as metas abaixo.</div>`;
+  const p = fnProj(leads, m), dias = fatDiasUteis(per), sd = Math.max(fatSdrs, 1);
+  const funil = fnFunnel([
+    {k:'Leads', v:p.leads, txt:fnN1(p.leads)},
+    {k:'Agendadas', v:p.agendadas, txt:fnN1(p.agendadas), conv:`<b>${fnP1(m.agend)}</b><span class="fn-n">dos leads</span>`},
+    {k:'Realizadas', v:p.realizadas, txt:fnN1(p.realizadas), conv:`<b>${fnP1(m.comp)}</b><span class="fn-n">das agendadas</span>`},
+    {k:'Vendas', v:p.vendas, txt:fnN1(p.vendas), conv:`<b>${fnP1(m.conv)}</b><span class="fn-n">das realizadas</span>`}
+  ]);
+  let dia = '';
+  if(dias > 0){
+    const ag = p.agendadas / dias, agSdr = ag / sd, ok = agSdr <= FAT_PADRAO.metaSdrDia;
+    dia = `<div class="fat-dia"><h4>Por dia útil · ${dias} ${dias === 1 ? 'dia restante' : 'dias restantes'} ${per === 'semana' ? 'na semana' : 'no mês'}</h4>
+      <div class="fat-grid"><div><span>Leads</span><b>${fnN1(p.leads / dias)}</b></div><div><span>Agendadas</span><b>${fnN1(ag)}</b></div><div><span>Realizadas</span><b>${fnN1(p.realizadas / dias)}</b></div><div><span>Vendas</span><b>${fnN1(p.vendas / dias)}</b></div></div>
+      <div class="fat-sdr"><span>Com <b>${sd} ${sd === 1 ? 'SDR' : 'SDRs'}</b>, cada um precisa agendar <b>${fnN1(agSdr)} reuniões por dia</b></span> <span class="fn-flag ${ok ? 'ok' : 'bad'}">${ok ? '✓ Dentro da meta de ' + FAT_PADRAO.metaSdrDia + ' por dia' : '▲ Acima da meta de ' + FAT_PADRAO.metaSdrDia + ' por dia'}</span></div></div>`;
+  } else dia = `<div class="fat-dia"><h4>Não há mais dias úteis ${per === 'semana' ? 'nesta semana' : 'neste mês'}.</h4></div>`;
+  return head + funil + dia;
+}
+function fatHTML(){
+  const edita = (CAN_EDIT && DB) || !DB;
+  const fld = (k, t, v, h) => `<label class="fn-f">${t}<input class="fn-num" type="text" inputmode="numeric" data-fat="${k}" value="${v ? Math.round(v).toLocaleString('pt-BR') : '0'}" ${edita ? '' : 'readonly'}>${h ? `<small>${h}</small>` : ''}</label>`;
+  const nota = !DB ? 'Os valores ficam só nesta tela e não são salvos. Para salvar para o time, atualize pela Central dentro do Claude.'
+    : CAN_EDIT ? 'O vendido da semana zera sozinho toda segunda-feira, e o do mês, no dia 1º.' : 'Valores atualizados pela gestão.';
+  return `<div class="fat-wrap fn-fat">
+    <div class="fat-in">
+      <div class="sdr-seg fn-seg" role="group" aria-label="Período da meta"><button type="button" data-fatper="semana" class="${fatPer === 'semana' ? 'on' : ''}" aria-pressed="${fatPer === 'semana'}">Semana</button><button type="button" data-fatper="mes" class="${fatPer === 'mes' ? 'on' : ''}" aria-pressed="${fatPer === 'mes'}">Mês</button></div>
+      ${fld('sV', 'Vendido na semana (R$)', fatVendido('semana'), fatPerLab('semana'))}
+      ${fld('mV', 'Vendido no mês (R$)', fatVendido('mes'), fatPerLab('mes'))}
+      ${fld('ticket', 'Ticket médio (R$)', FAT.ticket, 'Valor médio de cada venda. Padrão: R$ 465.170')}
+      <details class="fn-box"><summary>Metas e time</summary><div style="display:flex;flex-direction:column;gap:12px;margin-top:10px">
+        ${fld('mSem', 'Meta semanal (R$)', FAT.mSem)}${fld('mMes', 'Meta mensal (R$)', FAT.mMes)}
+        <label class="fn-f">SDRs no time<input class="fn-num" type="number" min="1" step="1" data-fatsdr value="${fatSdrs}"><small>Para dividir as agendadas por SDR</small></label>
+      </div></details>
+      ${CAN_EDIT && DB ? '<div class="fn-actions"><button type="button" class="btn fill" id="fat-save">Salvar valores</button></div>' : ''}
+      <p class="fat-note">${nota} O funil usa as metas de taxa do time (agendamento, comparecimento e conversão).</p>
+    </div>
+    <div class="fat-out" id="fat-out" aria-live="polite">${fatOut()}</div>
+  </div>`;
+}
+function bindFat(){
+  const out = document.getElementById('fat-out'); if(!out) return;
+  document.querySelectorAll('[data-fatper]').forEach(b => b.onclick = () => { fatPer = b.dataset.fatper; document.querySelectorAll('[data-fatper]').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); out.innerHTML = fatOut(); });
+  document.querySelectorAll('[data-fat]').forEach(el => {
+    el.addEventListener('input', () => {
+      const k = el.dataset.fat, v = fatParse(el.value);
+      if(k === 'sV'){ FAT.sV = v; FAT.sRef = fatRefSem(); } else if(k === 'mV'){ FAT.mV = v; FAT.mRef = fatRefMes(); } else FAT[k] = v;
+      fatLocal = true; out.innerHTML = fatOut();
+    });
+    el.addEventListener('blur', () => { const v = fatParse(el.value); el.value = Math.round(v).toLocaleString('pt-BR'); });
+  });
+  const sdr = document.querySelector('[data-fatsdr]');
+  if(sdr) sdr.addEventListener('input', () => { const n = parseInt(sdr.value, 10); fatSdrs = isFinite(n) && n > 0 ? n : 1; out.innerHTML = fatOut(); });
+  const sv = document.getElementById('fat-save');
+  if(sv) sv.onclick = async () => {
+    const doc = {sRef: fatRefSem(), sV: fatVendido('semana'), mRef: fatRefMes(), mV: fatVendido('mes'), mSem: FAT.mSem, mMes: FAT.mMes, ticket: FAT.ticket, em: Date.now()};
+    try{ await DB.collection('funil_metas').doc('fat').set(doc); fatLocal = false; toast('Valores salvos'); }catch(_){ toast('Não foi possível salvar. Tente de novo.'); }
+  };
 }
 
 /* ---------- Painel ---------- */
@@ -2521,7 +2668,7 @@ function viewFunil(){
   if(FN_DEV) fnDemo = false;
   const loading = !fnDemo && FN_STATE === 'loading';
   const temDados = fnRows().length > 0;
-  const nav = `<div class="sdr-nav">${[['Calculadora', 'fn-0'], ['Painel', 'fn-1'], ['Metas', 'fn-2'], ...(!FN_DEV && CAN_EDIT && DB && !fnDemo ? [['Lançar resultados', 'fn-3']] : [])].map(([t, id]) => `<a href="#sdr" data-jump="${id}" class="chip">${t}</a>`).join('')}</div>`;
+  const nav = `<div class="sdr-nav">${[['Meta de vendas', 'fn-m'], ['Calculadora', 'fn-0'], ['Painel', 'fn-1'], ['Metas', 'fn-2'], ...(!FN_DEV && CAN_EDIT && DB && !fnDemo ? [['Lançar resultados', 'fn-3']] : [])].map(([t, id]) => `<a href="#sdr" data-jump="${id}" class="chip">${t}</a>`).join('')}</div>`;
   const demo = fnDemo ? `<div class="fn-demo" role="status"><div><b>Modo demonstração</b><span>Dados fictícios, gerados só para mostrar o painel. Nada aqui é resultado real e nada é salvo.</span></div><button type="button" class="btn line" data-fdemo="0">Sair da demonstração</button></div>` : '';
   let painel;
   if(FN_DEV) painel = `<div class="empty fn-empty fn-dev"><span class="fn-tag">Em desenvolvimento</span><b>O painel com os resultados reais está em validação.</b><p>Ranking, alertas por SDR, comparação com o histórico e o lançamento dos resultados entram depois que a gestão bater os números com o time. Por enquanto, use a calculadora e as metas.</p></div>`;
@@ -2529,6 +2676,9 @@ function viewFunil(){
   else if(!temDados) painel = `<div class="empty fn-empty"><b>Ainda não há resultados lançados.</b><p>${FN_STATE === 'timeout' || FN_STATE === 'erro' ? 'Não foi possível carregar os resultados agora. ' : ''}O painel mostra apenas resultados reais. Para ver como ele funciona, abra o modo demonstração, com dados fictícios identificados.</p><div class="fn-actions" style="justify-content:center"><button type="button" class="btn fill" data-fdemo="1">Ver modo demonstração</button>${CAN_EDIT && DB ? '<a href="#sdr" class="btn line" data-jump="fn-3">Lançar o primeiro resultado</a>' : ''}</div></div>`;
   else painel = fnPainel() + (!fnDemo ? `<p class="fn-metodo" style="margin-top:12px">Quer ver o painel com mais meses? <button type="button" class="lnk" data-fdemo="1">Abrir modo demonstração</button></p>` : '');
   return `${demo}${nav}
+  <h3 class="sec-title" id="fn-m">Meta de vendas</h3>
+  <p class="sec-sub">Meta de R$ 5 milhões por semana e R$ 25 milhões por mês. Informe quanto já foi vendido e o funil calcula sozinho quantas vendas, reuniões e leads faltam, no total e por dia útil.</p>
+  ${fatHTML()}
   <h3 class="sec-title" id="fn-0">Calculadora do funil</h3>
   <p class="sec-sub">Mexa nos leads e nas taxas e veja o funil projetado na hora. Para saber quantos leads um SDR precisa receber, troque para “Quero X vendas”.</p>
   ${fnCalcHTML()}
@@ -2588,11 +2738,14 @@ function bindFunil(){
     if(!isFinite(v) || v < 0) v = 0; if(k !== 'leads' && k !== 'alvo') v = Math.min(v, 100);
     fnCalc[k] = v; sync(k, v, el); out.innerHTML = fnCalcOut();
   }));
+  const tk = document.querySelector('[data-fcticket]');
+  if(tk){ tk.addEventListener('input', () => { fnCalc.ticket = fatParse(tk.value); out.innerHTML = fnCalcOut(); }); tk.addEventListener('blur', () => { tk.value = Math.round(fnCalc.ticket).toLocaleString('pt-BR'); }); }
   document.querySelectorAll('[data-fcmodo]').forEach(b => b.onclick = () => { fnCalc.modo = b.dataset.fcmodo; paint(true); });
   const ref = document.getElementById('fc-ref');
   const aplicar = () => { const m = fnMetas(fnCalc.ref === 'global' ? null : fnCalc.ref); ['agend', 'comp', 'conv'].forEach(k => { fnCalc[k] = m[k]; sync(k, m[k]); }); out.innerHTML = fnCalcOut(); };
   if(ref){ ref.onchange = () => { fnCalc.ref = ref.value; aplicar(); }; }
   const rs = document.getElementById('fc-reset'); if(rs) rs.onclick = aplicar;
+  bindFat();
   fnDrawSerie();
 
   /* Metas */
