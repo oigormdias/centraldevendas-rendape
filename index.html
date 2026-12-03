@@ -376,6 +376,16 @@ tr:last-child td{border-bottom:0}
 .mot-ol{margin:0;padding-left:18px;font-size:.86rem;color:var(--ink2);display:flex;flex-direction:column;gap:4px}
 @media (max-width:980px){.mot-steps{grid-template-columns:1fr 1fr}.mot-kv li{grid-template-columns:1fr}}
 .docs-card{gap:14px}
+.docs-btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:12px 22px;background:#765DD1;color:#fff;font-weight:500;font-size:.95rem;cursor:pointer}
+.docs-btn:hover{background:#5B44B0}
+.dz-list{display:flex;flex-direction:column;gap:10px}
+.dz{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--surface2);border-radius:14px;padding:14px}
+.dz-ic{width:46px;height:46px;border-radius:12px;background:var(--verdeTint);color:var(--verde);display:grid;place-items:center;font-size:.7rem;font-weight:700;letter-spacing:.06em}
+.dz b{display:block;font-weight:500;font-size:.98rem;line-height:1.3}
+.dz span{font-size:.82rem;color:var(--mute)}
+.dz-act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.dz-act a{text-decoration:none}
+@media (max-width:640px){.dz{grid-template-columns:46px minmax(0,1fr)}.dz-act{grid-column:1/-1;justify-content:flex-start}.page-head .docs-btn{width:100%;justify-content:center}}
 .docs-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .docs-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
 .docs-list li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
@@ -1386,6 +1396,20 @@ const LINK_REUNIAO = 'https://claude.ai/artifact/XHvw7KMewv9pQiddQWEynX';
 const LINK_SIMULADOR = 'https://claude.ai/artifact/FkWErAs7DDMJhf8MjC61Lw';
 const LINK_AIRBNB = 'dados-airbnb.html';
 const LINK_3D = 'https://rendape.flly.com.br/';
+const DOCS_ESS=[
+  {t:'Tabela de vendas', d:'Aurora Tamandaré Wellness Living · 01/12/2026 · 36 páginas', f:'docs/tabela-de-vendas-aurora-01-12-2026.pdf'},
+  {t:'Ficha técnica', d:'Aurora Tamandaré Wellness Living · 01/12/2026', f:'docs/ficha-tecnica-aurora-01-12-2026.pdf'},
+  {t:'Visão geral do empreendimento', d:'Aurora Tamandaré Wellness Living · dezembro de 2026', f:'docs/visao-geral-aurora-dez-2026.pdf'}
+];
+function docsDlg(){
+  let dl=document.getElementById('docsdlg');
+  if(!dl){ dl=document.createElement('dialog'); dl.id='docsdlg'; dl.className='fu-dlg'; document.body.appendChild(dl); dl.addEventListener('click',e=>{ if(e.target===dl||e.target.closest('[data-docs-close]')) dl.close(); }); }
+  dl.innerHTML=`<div class="fu-dhead"><div><span class="eyebrow">Aurora Tamandaré</span><h2>Docs <b>essenciais</b></h2></div><button type="button" class="fu-x" data-docs-close aria-label="Fechar">×</button></div>
+  <p class="fu-desc" style="margin:0 0 14px">Os PDFs oficiais para mandar ao cliente ou consultar na reunião.</p>
+  <div class="dz-list">${DOCS_ESS.map(d=>`<div class="dz"><span class="dz-ic">PDF</span><div><b>${d.t}</b><span>${d.d}</span></div><div class="dz-act"><a class="lnk" href="${d.f}" target="_blank" rel="noopener">Abrir</a><a class="lnk" href="${d.f}" download>Baixar</a></div></div>`).join('')}</div>`;
+  dl.showModal();
+}
+document.addEventListener('click',e=>{ if(e.target.closest('[data-docs-open]')) docsDlg(); });
 function viewInicio(){
   const ext='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
   const go=[
@@ -1396,7 +1420,7 @@ function viewInicio(){
   ];
   const atalhos=['sdr','closer','objecoes','pontos','follow','indicacao'];
   return `
-  <div class="page-head"><div><span class="eyebrow">Rendapê Empreendimentos</span><h1>Central de <b>Vendas</b></h1><p>Tudo o que o time usa com o cliente, num só lugar. Comece pelos quatro passos da reunião.</p></div></div>
+  <div class="page-head"><div><span class="eyebrow">Rendapê Empreendimentos</span><h1>Central de <b>Vendas</b></h1><p>Tudo o que o time usa com o cliente, num só lugar. Comece pelos quatro passos da reunião.</p></div><div class="tools"><button type="button" class="docs-btn" data-docs-open><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Docs essenciais</button></div></div>
   <div class="ini-go">${go.map(g=>`<a class="ini-card ${g.cls}" href="${g.href}"${g.ext?' target="_blank" rel="noopener"':''}>
       <span class="ini-k"><i>${g.n}</i></span>
       <h2>${g.t}</h2>
@@ -1969,6 +1993,7 @@ function bindFollow(){
 /* ======================= GLOSSÁRIO E NOVIDADES ======================= */
 const NOTION_URL = 'https://app.notion.com/p/RENDAP-ATUAL-USAR-ESTE-3ec3e97bcc5c8011999ddf066c37d4f8?source=copy_link';
 const CHANGES = [
+  {d:'2026-12-03', t:'Docs essenciais na tela inicial', r:'Botão Docs essenciais no Início com os PDFs oficiais do Aurora: tabela de vendas e ficha técnica de 01/12/2026 e a visão geral do empreendimento.'},
   {d:'2026-12-03', t:'Tabela de vendas de dezembro no SDR', r:'Valores novos das 6 tipologias no roteiro do SDR: parcela a partir de R$ 2.613 e entrada a partir de R$ 8.760, e o direcionador que indica o imóvel pela parcela e pela entrada que o lead disse.'},
   {d:'2026-12-02', t:'Meta de vendas no funil', r:'No Funil de conversão do SDR: meta de R$ 5 milhões por semana e R$ 25 milhões por mês, quanto foi vendido, quanto falta vender e o funil reverso calculado sozinho, no total e por dia útil.'},
   {d:'2026-11-17', t:'Pace do lançamento', r:'Nova aba com o ritmo diário de leads, agendamentos, reuniões e vendas para bater 50 vendas até 1º de dezembro, com o funil do que precisamos e onde o SDR mais ajuda.'},
