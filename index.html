@@ -1356,12 +1356,13 @@ const DOCS_ESS=[
   {t:'Ficha técnica', d:'Aurora Tamandaré Wellness Living · 01/12/2026', f:'docs/ficha-tecnica-aurora-01-12-2026.pdf'},
   {t:'Visão geral do empreendimento', d:'Aurora Tamandaré Wellness Living · dezembro de 2026', f:'docs/visao-geral-aurora-dez-2026.pdf'}
 ];
+const DOCS_BASE=/github\.io$/.test(location.hostname)?'':'https://oigormdias.github.io/centraldevendas-rendape/';
 function docsDlg(){
   let dl=document.getElementById('docsdlg');
   if(!dl){ dl=document.createElement('dialog'); dl.id='docsdlg'; dl.className='fu-dlg'; document.body.appendChild(dl); dl.addEventListener('click',e=>{ if(e.target===dl||e.target.closest('[data-docs-close]')) dl.close(); }); }
   dl.innerHTML=`<div class="fu-dhead"><div><span class="eyebrow">Aurora Tamandaré</span><h2>Docs <b>essenciais</b></h2></div><button type="button" class="fu-x" data-docs-close aria-label="Fechar">×</button></div>
   <p class="fu-desc" style="margin:0 0 14px">Os PDFs oficiais para mandar ao cliente ou consultar na reunião.</p>
-  <div class="dz-list">${DOCS_ESS.map(d=>`<div class="dz"><span class="dz-ic">PDF</span><div><b>${d.t}</b><span>${d.d}</span></div><div class="dz-act"><a class="lnk" href="${d.f}" target="_blank" rel="noopener">Abrir</a><a class="lnk" href="${d.f}" download>Baixar</a></div></div>`).join('')}</div>`;
+  <div class="dz-list">${DOCS_ESS.map(d=>`<div class="dz"><span class="dz-ic">PDF</span><div><b>${d.t}</b><span>${d.d}</span></div><div class="dz-act"><a class="lnk" href="${DOCS_BASE+d.f}" target="_blank" rel="noopener">Abrir</a>${DOCS_BASE?'':`<a class="lnk" href="${d.f}" download>Baixar</a>`}</div></div>`).join('')}</div>`;
   dl.showModal();
 }
 document.addEventListener('click',e=>{ if(e.target.closest('[data-docs-open]')) docsDlg(); });
