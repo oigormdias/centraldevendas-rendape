@@ -871,6 +871,21 @@ b,strong{font-weight:700}
 .fn-vgv small{font-size:.8rem;color:#EFEBFB}
 @media (max-width:1180px){.fat-wrap{grid-template-columns:1fr}}
 @media (max-width:640px){.fat-kpis,.fat-dia .fat-grid{grid-template-columns:1fr 1fr}.fat-in,.fat-out{padding:16px}.fat-k b{font-size:1.12rem;white-space:nowrap;overflow-wrap:normal}}
+/* SDR · Direcionador pela parcela */
+.dir{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:14px;margin-top:14px}
+.dir-in,.dir-out{background:var(--surface);border-radius:var(--radius-m);padding:20px;min-width:0}
+.dir-in{display:flex;flex-direction:column;gap:14px}
+.dir-in .fn-num{font-size:1.15rem}
+.dir-best h4{margin:0 0 12px;font-size:1.2rem;font-weight:500}
+.dir-best h4 small{font-size:.85rem;color:var(--mute);font-weight:300}
+.dir-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;margin-bottom:12px}
+.dir-nums div{background:var(--surface2);border-radius:12px;padding:10px 12px;min-width:0}
+.dir-nums span{display:block;font-size:.72rem;color:var(--mute)}
+.dir-nums b{font-size:.92rem;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dir-best .fala{margin-bottom:10px}
+.dir-tab{margin-top:14px}
+@media (max-width:1180px){.dir{grid-template-columns:1fr}}
+@media (max-width:640px){.dir-nums{grid-template-columns:1fr 1fr}.dir-nums b{font-size:.86rem}}
 </style>
 </head>
 <body>
@@ -959,7 +974,7 @@ b,strong{font-weight:700}
   run(first);
 })();
 /* ======================= DADOS ======================= */
-const ATUALIZADO = '2 dez 2026';
+const ATUALIZADO = '3 dez 2026';
 
 const ICONS = {
   pace:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 17.5a9 9 0 1 1 15 0"/><path d="m12 13 4-4.5"/><circle cx="12" cy="13" r="1.6"/></svg>',
@@ -1954,6 +1969,7 @@ function bindFollow(){
 /* ======================= GLOSSÁRIO E NOVIDADES ======================= */
 const NOTION_URL = 'https://app.notion.com/p/RENDAP-ATUAL-USAR-ESTE-3ec3e97bcc5c8011999ddf066c37d4f8?source=copy_link';
 const CHANGES = [
+  {d:'2026-12-03', t:'Tabela de vendas de dezembro no SDR', r:'Valores novos das 6 tipologias no roteiro do SDR: parcela a partir de R$ 2.613 e entrada a partir de R$ 8.760, e o direcionador que indica o imóvel pela parcela e pela entrada que o lead disse.'},
   {d:'2026-12-02', t:'Meta de vendas no funil', r:'No Funil de conversão do SDR: meta de R$ 5 milhões por semana e R$ 25 milhões por mês, quanto foi vendido, quanto falta vender e o funil reverso calculado sozinho, no total e por dia útil.'},
   {d:'2026-11-17', t:'Pace do lançamento', r:'Nova aba com o ritmo diário de leads, agendamentos, reuniões e vendas para bater 50 vendas até 1º de dezembro, com o funil do que precisamos e onde o SDR mais ajuda.'},
   {d:'2026-11-17', t:'Funil de conversão dos SDRs', r:'Nova seção na área SDR: calculadora do funil (de leads a vendas e o caminho inverso) e metas por SDR. O painel com os resultados reais está em desenvolvimento.'},
@@ -2062,10 +2078,11 @@ const SDR_ROTEIRO = [
    n:['Depois, uma pergunta por vez: <b>“Você é casado ou solteiro?”</b> e <b>“Tem filhos?”</b>. Celebrar com sinceridade gera conexão. No PipeRun, registrar só idade, estado civil e decisores; nunca nome ou idade dos filhos.']},
   {e:'4 · Orçamento', s:'parcela e entrada', f:[
     ['Você','Falando de investimento: quanto seria hoje uma parcela confortável para você investir por mês?'],
-    ['Se ficar abaixo de R$ 2.500','Só para ser transparente: as parcelas do nosso empreendimento começam a partir de cerca de R$ 2.500, dependendo da entrada. Esse valor caberia no seu mês com folga?'],
+    ['Se ficar abaixo de R$ 2.613','Só para ser transparente: as parcelas do nosso empreendimento começam em R$ 2.613, dependendo da entrada e do imóvel. Esse valor caberia no seu mês com folga?'],
     ['Você','E hoje você teria algum valor disponível para dar de entrada nesse nosso investimento?'],
-    ['Se não tiver entrada','Sem problema. Temos algumas unidades sem entrada, sujeitas à análise de crédito, porque a compra e o financiamento são direto com a Rendapê. Tudo bem?']],
-   n:['<b>Uma pergunta, sem empurrar faixa.</b> Se o lead disse R$ 2.000, não sugira “de R$ 2.500 a R$ 3.000”. Pergunte se R$ 2.500 cabe com folga e aceite a resposta. Parcela apertada vira no-show ou distrato.']},
+    ['Se não tiver entrada','Sem problema. Temos algumas unidades sem entrada, sujeitas à análise de crédito, porque a compra e o financiamento são direto com a Rendapê. Tudo bem?'],
+    ['Direcione para o imóvel','Com uma parcela de até [parcela que ele disse] por mês, o imóvel que mais se encaixa no seu objetivo é o [imóvel indicado]. Com entrada de [entrada], ficam 72 parcelas de [mensal] e 6 anuais de [anual] durante a obra.']],
+   n:['<b>Uma pergunta, sem empurrar faixa.</b> Se o lead disse R$ 2.000, não sugira “de R$ 2.500 a R$ 3.000”. Pergunte se a menor parcela, de R$ 2.613, cabe com folga e aceite a resposta. Parcela apertada vira no-show ou distrato.','<b>Depois do orçamento, direcione.</b> Use o direcionador logo abaixo do roteiro: digite a parcela e a entrada que o lead disse e leia a fala pronta com o imóvel e os valores da tabela de dez/2026.']},
   {e:'5 · Urgência', s:'prazo do lead', f:[
     ['Você','Quando você planeja ter esse imóvel em mãos, já podendo gerar renda para você e para a sua família?'],
     ['Se o prazo for curto','Só para alinhar expectativa: por ser imóvel na planta, a renda de aluguel começa depois da entrega, no prazo do contrato. Durante a obra, você está construindo o patrimônio. Isso faz sentido para o seu planejamento?']],
@@ -2092,7 +2109,7 @@ const SDR_FRASES = [
   ['Permissão','Preciso de algumas informações bem rápidas, para te ajudar a chegar no seu objetivo de [objetivo]. Tudo bem?'],
   ['Origem','De onde você fala?'],
   ['Parcela','Quanto seria hoje uma parcela confortável para você investir por mês?'],
-  ['Transparência','As parcelas começam a partir de cerca de R$ 2.500, dependendo da entrada. Esse valor caberia no seu mês com folga?'],
+  ['Transparência','As parcelas começam em R$ 2.613, dependendo da entrada e do imóvel. Esse valor caberia no seu mês com folga?'],
   ['Entrada','E hoje você teria algum valor disponível para dar de entrada nesse nosso investimento?'],
   ['Prazo','Quando você planeja ter esse imóvel em mãos, já podendo gerar renda para você?'],
   ['Decisor','Hoje você costuma tomar esse tipo de decisão sozinho ou com a sua esposa?'],
@@ -2109,7 +2126,7 @@ Necessidade: motivo do investimento, nas palavras do lead
 Orçamento: parcela confortável e valor de entrada
 Urgência: em quanto tempo quer o imóvel gerando renda
 Autoridade: quem decide e melhor horário
-Classificação: Qualificado ou Desqualificado, citando os 4 critérios (quer investir; parcela a partir de R$ 2.500; entrada a partir de R$ 8.000; renda a partir de 1 ano)
+Classificação: Qualificado ou Desqualificado, citando os 4 critérios (quer investir; parcela a partir de R$ 2.613; entrada a partir de R$ 8.760; renda a partir de 1 ano)
 Reunião: data, hora e participantes
 Atenção: dúvidas, objeções ou alinhamentos que o closer precisa fazer.
 Regras: use só o que o lead disse; se faltar uma informação, escreva "não informado"; não invente números; não inclua nome ou idade de filhos nem dados de documentos.
@@ -2124,10 +2141,71 @@ const SDR_EXEMPLO = [
   ['Reunião','hoje, 20h30, com o casal.'],
   ['Atenção','alinhar o prazo da obra e confirmar que a parcela cabe com folga.']
 ];
+
+/* ======================= TABELA DE VENDAS · DEZEMBRO/2026 ======================= */
+/* Fonte: Tabela de Vendas Aurora Tamandaré Wellness Living, gerada em 01/12/2026. Valores por plano de entrada: [valor, entrada, mensal (72x), anual (6x), saldo na entrega]. */
+const TAB_DATA = 'dez/2026';
+const TAB = [
+  {t:'Studio com garden', u:80, a:'25,42 a 25,88 m²', p:{2:[465170.00,8760.00,2736.29,13681.47,177308.00], 4:[450540.00,17520.00,2650.24,13251.18,162696.00], 8:[444270.00,35040.00,2613.35,13066.76,142668.00]}},
+  {t:'Studio com varanda', u:357, a:'23,28 a 23,81 m²', p:{2:[537952.80,10102.40,3164.43,15822.14,205078.72], 4:[520273.60,20204.80,3060.43,15302.16,187904.64], 8:[512696.80,40409.60,3015.86,15079.32,164669.12]}},
+  {t:'1 quarto com garden', u:40, a:'36,04 a 36,46 m²', p:{2:[629180.00,11840.00,3701.06,18505.29,239832.00], 4:[609160.00,23680.00,3583.29,17916.47,219984.00], 8:[600580.00,47360.00,3532.82,17664.12,192872.00]}},
+  {t:'1 quarto com varanda', u:120, a:'29,91 a 30,41 m²', p:{2:[695168.10,13054.80,4089.22,20446.12,265012.44], 4:[672322.20,26109.60,3954.84,19774.18,242819.28], 8:[662531.10,52219.20,3897.24,19486.21,212793.24]}},
+  {t:'2 quartos com garden', u:10, a:'67,92 m²', p:{2:[933770.00,17560.00,5492.76,27463.82,355948.00], 4:[903740.00,35120.00,5316.12,26580.59,326376.00], 8:[890870.00,70240.00,5240.41,26202.06,286108.00]}},
+  {t:'2 quartos com varanda', u:52, a:'44,49 a 44,72 m²', p:{2:[1037011.80,19474.40,6100.07,30500.35,395330.32], 4:[1002931.60,38948.80,5899.60,29497.99,362223.84], 8:[988325.80,77897.60,5813.68,29068.41,317432.72]}}
+];
+const brl2 = v => 'R$ ' + v.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+const brlParse = s => { const n = parseFloat(String(s).replace(/[^\d,]/g, '').replace(',', '.')); return isFinite(n) && n >= 0 ? n : 0; };
+let dirP = '', dirE = '';
+/* Para cada tipologia, o plano que cabe na parcela e na entrada informadas, com a maior parcela possível (o mais próximo do que o lead quer pagar). */
+function dirMatches(parcela, entrada){
+  const out = [];
+  TAB.forEach(x => {
+    const ok = [2, 4, 8].filter(k => x.p[k][2] <= parcela && (entrada == null || x.p[k][1] <= entrada));
+    if(ok.length){ const k = ok.sort((a, b) => x.p[b][2] - x.p[a][2])[0]; out.push({x, k, v:x.p[k]}); }
+  });
+  return out.sort((a, b) => b.v[0] - a.v[0]);
+}
+function dirFala(m, parcela){
+  return `Com uma parcela de até ${brl2(parcela)} por mês, o imóvel que mais se encaixa no seu objetivo é o ${m.x.t.toLowerCase()}, de ${m.x.a}. Com entrada de ${m.k}% (${brl2(m.v[1])}), ficam 72 parcelas de ${brl2(m.v[2])} e 6 anuais de ${brl2(m.v[3])} durante a obra, com reajuste pelo INCC. Na reunião o especialista te mostra a unidade e o plano completo.`;
+}
+function dirOut(){
+  const p = brlParse(dirP), e = String(dirE).trim() === '' ? null : brlParse(dirE);
+  if(!p) return `<p class="team-d">Digite a parcela que o lead disse que cabe no mês. A entrada é opcional.</p>`;
+  const ms = dirMatches(p, e);
+  if(!ms.length){
+    const minP = Math.min(...TAB.map(x => x.p[8][2])), minE = Math.min(...TAB.map(x => x.p[2][1]));
+    return `<div class="pend"><b>Nenhum imóvel cabe nesses valores.</b> A menor parcela da tabela é ${brl2(minP)} (studio com garden, entrada de 8%, ${brl2(TAB[0].p[8][1])}), e a menor entrada é ${brl2(minE)} (studio com garden, plano de 2%, parcela de ${brl2(TAB[0].p[2][2])}). Pergunte com honestidade se algum desses valores cabe com folga; se não couber, é desqualificado.</div>`;
+  }
+  const best = ms[0], fala = dirFala(best, p);
+  return `<div class="dir-best"><span class="eyebrow">Imóvel indicado</span><h4>${best.x.t} <small>· entrada de ${best.k}%</small></h4>
+    <div class="dir-nums"><div><span>Valor do imóvel</span><b>${brl2(best.v[0])}</b></div><div><span>Entrada (1x)</span><b>${brl2(best.v[1])}</b></div><div><span>Mensais (72x)</span><b>${brl2(best.v[2])}</b></div><div><span>Anuais (6x)</span><b>${brl2(best.v[3])}</b></div><div><span>Saldo na entrega</span><b>${brl2(best.v[4])}</b></div></div>
+    <div class="fala"><span class="who">Você</span><p>${escH(fala)}</p></div>${copyBtn(fala)}</div>
+    ${ms.length > 1 ? `<p class="team-d" style="margin:14px 0 8px">Também cabem:</p><ul class="crit">${ms.slice(1).map(m => `<li><b>${m.x.t}</b> · entrada de ${m.k}% (${brl2(m.v[1])}) · 72x de ${brl2(m.v[2])} · imóvel de ${brl2(m.v[0])}</li>`).join('')}</ul>` : ''}`;
+}
+function dirHTML(){
+  return `<div class="dir">
+    <div class="dir-in">
+      <label class="fn-f">Parcela confortável (R$/mês)<input class="fn-num" type="text" inputmode="numeric" id="dir-p" value="${escH(dirP)}" placeholder="Ex.: 3.200"></label>
+      <label class="fn-f">Entrada disponível (R$)<input class="fn-num" type="text" inputmode="numeric" id="dir-e" value="${escH(dirE)}" placeholder="Opcional"><small>Vazio: mostra todos os planos de entrada</small></label>
+      <p class="team-d">Tabela de vendas de ${TAB_DATA}. Valores e disponibilidade podem mudar: confirme a unidade antes da proposta.</p>
+    </div>
+    <div class="dir-out" id="dir-out" aria-live="polite">${dirOut()}</div>
+  </div>
+  <details class="fn-box dir-tab"><summary>Ver a tabela completa de ${TAB_DATA}</summary><div class="tbl-wrap"><table><thead><tr><th>Tipologia</th><th>Plano</th><th>Valor do imóvel</th><th>Entrada (1x)</th><th>Mensais (72x)</th><th>Anuais (6x)</th><th>Saldo na entrega</th></tr></thead><tbody>
+    ${TAB.map(x => [2, 4, 8].map((k, i) => `<tr><td data-label="">${i === 0 ? `<b style="font-weight:500">${x.t}</b><br><small class="fn-eq">${x.u} unidades · ${x.a}</small>` : ''}</td><td data-label="Plano">Entrada ${k}%${k > 2 ? `<br><small class="fn-eq">economiza ${brl2(x.p[2][0] - x.p[k][0]).replace(',00', '')}</small>` : ''}</td><td data-label="Valor do imóvel">${brl2(x.p[k][0])}</td><td data-label="Entrada (1x)">${brl2(x.p[k][1])}</td><td data-label="Mensais (72x)">${brl2(x.p[k][2])}</td><td data-label="Anuais (6x)">${brl2(x.p[k][3])}</td><td data-label="Saldo na entrega">${brl2(x.p[k][4])}</td></tr>`).join('')).join('')}
+  </tbody></table></div><p class="team-d" style="margin-top:8px">Durante a obra o cliente paga 60% do valor em mensais e anuais, corrigidas pelo INCC. A entrada é paga à parte, na assinatura, e abate o saldo da entrega (40% do valor menos a entrada).</p></details>`;
+}
+function bindDir(){
+  const out = document.getElementById('dir-out'); if(!out) return;
+  const pi = document.getElementById('dir-p'), ei = document.getElementById('dir-e');
+  pi.addEventListener('input', () => { dirP = pi.value; out.innerHTML = dirOut(); });
+  ei.addEventListener('input', () => { dirE = ei.value; out.innerHTML = dirOut(); });
+}
+
 const CAD_DIAS = [
   {d:'Dia 1',x:'entrada',m:['Ligação','Em até 15 min da entrada do lead. “Bom dia [Nome], aqui é o [Seu nome], da Rendapê. Você pediu informações do empreendimento na Praia dos Carneiros, tem 1 minuto?”'],t:['WhatsApp','Te liguei agora para falar do empreendimento ao lado da Praia dos Carneiros, com financiamento direto, sem banco. Consigo separar 15 minutos hoje ou amanhã?',1]},
   {d:'Dia 2',x:'',m:['Ligação','Horário diferente do dia 1. Atendeu: convite para a reunião de 15 min com duas opções de horário.'],t:['Áudio de 30 s','Gravei rapidinho porque sei que a rotina é corrida. Separei as condições do lançamento para o seu perfil. Me responde com o melhor horário que eu te chamo.',1]},
-  {d:'Dia 3',x:'',m:['WhatsApp','Separei uma simulação do plano sem entrada, com parcela de R$ 2.705 no studio. Ainda faz sentido para você ou o seu momento mudou?',1],t:['Ligação','Fim de tarde, outro horário. Quem respondeu a mensagem da manhã recebe a ligação primeiro.']},
+  {d:'Dia 3',x:'',m:['WhatsApp','Separei uma simulação do studio com garden: entrada de R$ 8.760 e parcelas de R$ 2.736,29. Ainda faz sentido para você ou o seu momento mudou?',1],t:['Ligação','Fim de tarde, outro horário. Quem respondeu a mensagem da manhã recebe a ligação primeiro.']},
   {d:'Dia 4',x:'',m:['Ligação','Manhã cedo, antes do expediente do lead.'],t:['E-mail e WhatsApp','A Rendapê é a incorporadora do Grupo Referência, que atua desde 2015. Consigo separar 15 minutos para te mostrar o book do empreendimento?',1]},
   {d:'Dia 5',x:'último',m:['Última ligação','Se atender, convite para a reunião. Se não, segue para o encerramento da tarde.'],t:['Encerramento (WhatsApp)','Não quero te incomodar. Vou encerrar seu atendimento e deixar seu nome registrado. Posso te colocar no grupo VIP do lançamento?',1]}
 ];
@@ -2149,16 +2227,19 @@ function viewSdr(){
 
   <h3 class="sec-title" id="sdr-1">2 · Qualificado é quem quer, pode e tem o prazo certo</h3>
   <div class="team-grid">
-    <article class="team-card crit-ok"><span class="eyebrow">Qualificado · os 4 juntos</span><ul class="crit"><li><b>Quer</b> investir</li><li><b>Pode pagar</b> uma parcela a partir de R$ 2.500</li><li><b>Pode pagar</b> uma entrada a partir de R$ 8.000</li><li><b>Quer o imóvel gerando renda</b> a partir de 1 ano</li></ul></article>
-    <article class="team-card"><span class="eyebrow">Desqualificado · basta 1</span><ul class="crit"><li><b>Não quer</b> investir</li><li><b>Não pode pagar</b> uma parcela a partir de R$ 2.500</li><li><b>Não pode pagar</b> uma entrada a partir de R$ 8.000</li><li><b>Quer renda</b> em menos de 1 ano</li></ul></article>
+    <article class="team-card crit-ok"><span class="eyebrow">Qualificado · os 4 juntos</span><ul class="crit"><li><b>Quer</b> investir</li><li><b>Pode pagar</b> uma parcela a partir de R$ 2.613</li><li><b>Pode pagar</b> uma entrada a partir de R$ 8.760</li><li><b>Quer o imóvel gerando renda</b> a partir de 1 ano</li></ul></article>
+    <article class="team-card"><span class="eyebrow">Desqualificado · basta 1</span><ul class="crit"><li><b>Não quer</b> investir</li><li><b>Não pode pagar</b> uma parcela a partir de R$ 2.613</li><li><b>Não pode pagar</b> uma entrada a partir de R$ 8.760</li><li><b>Quer renda</b> em menos de 1 ano</li></ul></article>
     <article class="team-card"><span class="eyebrow">O que fazer com o desqualificado</span><ul class="crit"><li>Agradecer e ser honesto: “hoje não é o melhor encaixe”</li><li>Perdido com motivo no PipeRun: sem capacidade, momento ou prazo</li><li>Momento errado: próxima atividade na data que ele disser</li><li>Nunca forçar o encaixe para bater meta de agenda</li></ul></article>
-    <article class="team-card crit-ok"><span class="eyebrow">Referência na tabela de vendas</span><ul class="crit"><li>Entrada de 2% no studio: <b>R$ 8.360</b>, parcela de <b>R$ 2.619</b></li><li>Entrada de 8%: R$ 33.440, parcela de R$ 2.496</li><li>Sem entrada: parcela de R$ 2.705, unidades limitadas e sujeitas à análise de crédito</li></ul></article>
+    <article class="team-card crit-ok"><span class="eyebrow">Referência na tabela de vendas · dez/2026</span><ul class="crit"><li>Menor entrada: <b>R$ 8.760</b> (studio com garden, plano de 2%), parcela de <b>R$ 2.736,29</b></li><li>Menor parcela: <b>R$ 2.613,35</b> (studio com garden, entrada de 8%, R$ 35.040)</li><li>Studio com varanda, o mais vendido: entrada de R$ 10.102,40 e parcela de R$ 3.164,43</li></ul></article>
   </div>
-  <div class="pend" style="margin-top:14px"><b>Zona cinza a decidir:</b> lead sem entrada, mas com parcela de R$ 2.705 que cabe com folga. Pelos critérios ele é desqualificado; pelo plano sem entrada ele pode comprar. Até o head definir, marcar a reunião e sinalizar no resumo.</div>
+  <div class="pend" style="margin-top:14px"><b>Zona cinza a decidir:</b> a tabela de dez/2026 não traz plano sem entrada. Lead sem entrada, mas com parcela que cabe com folga: até o head confirmar se o plano sem entrada continua, marcar a reunião e sinalizar no resumo.</div>
 
   <h3 class="sec-title" id="sdr-2">3 · Roteiro da ligação, etapa por etapa</h3>
   <p class="sec-sub">Primeiro o motivo, depois a solução. Os campos em destaque são preenchidos com o que o lead falou.</p>
   <div class="rot">${SDR_ROTEIRO.map(r=>`<details class="obj rot-e"><summary><span class="num">${r.e.split(' · ')[0]}</span><span><span class="cat">${r.s}</span><div class="q">${r.e.split(' · ')[1]}</div></span><span class="right"><span class="chev">${ICONS.chev}</span></span></summary><div class="body">${r.f.map(x=>fala(x[0],x[1])).join('')}${r.n.map(t=>`<p class="rot-n">${t}</p>`).join('')}</div></details>`).join('')}</div>
+  <h4 class="mot-h" id="sdr-dir">Depois do orçamento: direcione para o imóvel</h4>
+  <p class="sec-sub">Digite a parcela e a entrada que o lead disse. O direcionador mostra o imóvel que cabe, com os valores da tabela de vendas, e a fala pronta.</p>
+  ${dirHTML()}
 
   <h3 class="sec-title" id="sdr-3">4 · Dezessete frases para ter na ponta da língua</h3>
   <p class="sec-sub">Pode adaptar uma palavra ou outra ao seu jeito e ao perfil do lead. A estrutura e a ordem ficam.</p>
@@ -2195,7 +2276,7 @@ function viewSdr(){
 }
 function bindSdr(){
   document.querySelectorAll('[data-sdrtab]').forEach(b=>b.onclick=()=>{ sdrTab=b.dataset.sdrtab; paint(false); });
-  if(sdrTab==='funil') bindFunil();
+  if(sdrTab==='funil') bindFunil(); else bindDir();
   document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); const el=document.getElementById(a.dataset.jump); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }));
 }
 /* ======================= SDR · FUNIL DE CONVERSÃO ======================= */
